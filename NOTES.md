@@ -4,7 +4,7 @@
 Mình dùng **AWS Lambda Web Adapter (Strategy B)**.
 
 ### 2. Lý do chọn
-- **Zero code changes:** Đây là lý do chính. Mình không phải sửa bất kỳ dòng code nào trong file `server.go` hay `main.go` cả. Không cần cài thêm thư viện proxy hay viết lại router.
+- **Zero code changes:** Đây là lý do chính. Không phải sửa bất kỳ dòng code nào trong file `server.go` hay `main.go` cả. Không cần cài thêm thư viện proxy hay viết lại router.
 - **Tốc độ:** Go vốn dĩ đã có cold start cực nhanh, kết hợp với Web Adapter thì Init Duration rất thấp (kết quả đo được ở dưới).
 - **Best practice:** Dùng Web Adapter (Lambda layer) đang là xu hướng chuẩn hiện nay của AWS để chạy các ứng dụng web thông thường lên Serverless thay vì dùng các thư viện wrapper cũ.
 
@@ -19,7 +19,7 @@ Mình dùng **AWS Lambda Web Adapter (Strategy B)**.
 - Cuối cùng là gõ `sam build --use-container` và `sam deploy`.
 
 ### 4. Kết quả đo Cold Start
-Mình chạy lệnh `sam logs --stack-name byol-go-gin --region us-west-2 -t` để check lúc mới deploy xong:
+Chạy lệnh `sam logs --stack-name byol-go-gin --region us-west-2 -t` để check lúc mới deploy xong:
 - **Init Duration**: `103.32 ms`
 
 **Log từ Terminal:**
