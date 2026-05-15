@@ -28,5 +28,6 @@ Chạy Lệnh: `sam logs --stack-name byol-go-gin --region us-west-2 -t`
 ![](screenshots/image.png)
 
 ---
-**Link API Gateway URL**: `https://bmxdppk2wg.execute-api.us-west-2.amazonaws.com`
+**Link API Gateway URL**: `https://bmxdppk2wg.execute-api.us-west-2.amazonaws.com`  
+
 **Test API Hello**: `https://bmxdppk2wg.execute-api.us-west-2.amazonaws.com/api/hello/TechX`
