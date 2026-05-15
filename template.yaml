@@ -31,16 +31,17 @@ Resources:
       CodeUri: ./
       # Handler MUST be `bootstrap` for provided.al2023 — the binary's filename.
       # What you have to provide: a `package main` somewhere SAM can build (see below).
-      Handler: bootstrap
+      Handler: run.sh
       Tracing: Active
       # TODO (Web Adapter route only): uncomment + pin the latest ARN for us-west-2 + arm64.
       # See https://github.com/awslabs/aws-lambda-web-adapter/releases
-      # Layers:
-      #   - arn:aws:lambda:us-west-2:753240598075:layer:LambdaAdapterLayerArm64:25
-      # Environment:
-      #   Variables:
-      #     AWS_LWA_PORT: '8080'
-      #     PORT: '8080'
+      Layers:
+        - arn:aws:lambda:us-west-2:753240598075:layer:LambdaAdapterLayerArm64:27
+      Environment:
+        Variables:
+          AWS_LAMBDA_EXEC_WRAPPER: /opt/bootstrap
+          AWS_LWA_PORT: '8080'
+          PORT: '8080'
       Events:
         ApiCatchAll:
           Type: HttpApi
@@ -62,7 +63,7 @@ Resources:
       #             You must create a `main.go` at repo root with `package main`.
       #   makefile — flexible: you write `Makefile` with `build-GinFunction` target.
       #              Required if you use Web Adapter (need to copy run.sh too).
-      BuildMethod: go1.x
+      BuildMethod: makefile
 
   GinHttpApi:
     Type: AWS::Serverless::HttpApi
